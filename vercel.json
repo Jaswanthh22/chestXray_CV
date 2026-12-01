@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.py": {
+      "maxDuration": 60,
+      "includeFiles": "model/model.joblib",
+      "excludeFiles": "{public/**,assets/**,scripts/**,bbox_img/**,.venv/**,.venv310/**,*.keras,*.csv,*.ipynb,app.py,create_split_files.py}"
+    }
+  },
+  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index" }]
+}

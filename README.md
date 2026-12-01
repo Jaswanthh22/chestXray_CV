@@ -14,6 +14,39 @@ If `final_model.keras` and the `.venv310` environment are already present, open 
 
 In the app, click **Choose X-ray**, select a PNG, JPEG, BMP, or TIFF file, and wait for the prediction and Grad-CAM overlay. The app expects `final_model.keras` beside `app.py`. If the environment or model is missing, follow the setup and training steps below first.
 
+## Web app and Vercel deployment
+
+The web version has a static frontend in `public/` and a FastAPI backend in `api/`, deployed together as one Vercel project.
+
+| Path | Purpose |
+| --- | --- |
+| `public/` | Upload page (HTML, CSS, JavaScript) |
+| `api/index.py` | API: `POST /api/predict` (raw image bytes as the body) and `GET /api/health` |
+| `api/inference.py` | Preprocessing, prediction, and Grad-CAM |
+| `model/model.joblib` | Deployed model, exported from `final_model.keras` |
+| `scripts/export_model.py` | Rebuilds `model.joblib` after retraining |
+| `vercel.json`, `.vercelignore`, `requirements.txt`, `.python-version` | Deployment settings |
+
+`model.joblib` stores the network as ONNX with its Grad-CAM weights, so the server does not need TensorFlow or OpenCV. Joblib files can run code when loaded, so only load one you built yourself.
+
+To deploy from a terminal:
+
+```
+npx vercel login
+npx vercel --prod
+```
+
+Or push this repository, including `model/model.joblib`, to GitHub and import it in Vercel. Keep the project root as the root directory; no environment variables are needed.
+
+To rebuild the model after retraining, use Python 3.11:
+
+```
+python -m pip install -r scripts/requirements-export.txt
+python scripts/export_model.py
+```
+
+Uploads are limited to 4.5 MB by Vercel. The page shrinks larger PNG, JPEG, and BMP files before sending them, which can change scores slightly. 16-bit images are rejected. Uploaded images are processed in memory and not saved by the app.
+
 ## Example Grad-CAM output
 
 The app can display the original chest X-ray alongside Grad-CAM overlays for the model's predicted findings:

@@ -1,0 +1,5 @@
+fastapi==0.127.0
+joblib==1.5.2
+numpy==2.3.4
+onnxruntime==1.23.2
+pillow==11.3.0

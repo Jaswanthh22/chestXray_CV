@@ -22,3 +22,6 @@ bbox_img/
 *.keras
 Data_Entry_2017.csv
 BBox_List_2017.csv
+
+# Vercel CLI state
+.vercel/
