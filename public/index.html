@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chest X-ray Classifier</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Chest X-ray Classifier</h1>
+      <p>Choose a chest X-ray to see scores for eight findings and the region behind the top score.</p>
+    </header>
+
+    <p class="notice"><strong>Educational use only.</strong> Scores are not calibrated probabilities or diagnoses, and Grad-CAM does not confirm a finding. Mean AUC on the held-out test split was about 0.67. Don't upload images that identify a patient.</p>
+
+    <label id="drop" class="drop" for="file">
+      <input id="file" type="file" accept=".png,.jpg,.jpeg,.bmp,.tif,.tiff,image/png,image/jpeg,image/bmp,image/tiff">
+      <span><strong>Choose an X-ray</strong> or drop one here</span>
+      <small>PNG, JPEG, BMP or TIFF</small>
+    </label>
+
+    <p id="status" role="status" aria-live="polite"></p>
+
+    <section id="results" hidden>
+      <div class="images">
+        <figure><img id="original" alt="Uploaded X-ray as seen by the model"><figcaption>Model input</figcaption></figure>
+        <figure><img id="overlay" alt=""><figcaption id="caption"></figcaption></figure>
+      </div>
+      <div>
+        <h2>Finding scores</h2>
+        <ol id="scores"></ol>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Local-only files: dataset, training artifacts and the desktop app.
+.venv
+.venv310
+.vercel
+bbox_img
+assets
+scripts
+*.keras
+*.csv
+*.ipynb
+/app.py
+/create_split_files.py

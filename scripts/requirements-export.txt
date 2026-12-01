@@ -1,0 +1,8 @@
+# Only for scripts/export_model.py (Python 3.11). Not installed on Vercel.
+tensorflow==2.15.1
+tf2onnx
+onnx==1.16.2
+numpy<2
+protobuf<5
+opencv-python-headless==4.10.0.84
+joblib
