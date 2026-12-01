@@ -22,6 +22,21 @@
       <small>PNG, JPEG, BMP or TIFF</small>
     </label>
 
+    <section class="samples" aria-labelledby="samples-title">
+      <h2 id="samples-title">No X-ray handy? Try a sample</h2>
+      <ul>
+        <li>
+          <button type="button" class="sample" data-src="/samples/cardiomegaly.png"><img src="/samples/cardiomegaly-thumb.jpg" alt="" width="96" height="96"><span>Try sample: Cardiomegaly</span></button>
+          <a href="/samples/cardiomegaly.png" download="sample-cardiomegaly.png" aria-label="Download Cardiomegaly sample">Download</a>
+        </li>
+        <li>
+          <button type="button" class="sample" data-src="/samples/effusion.png"><img src="/samples/effusion-thumb.jpg" alt="" width="96" height="96"><span>Try sample: Effusion</span></button>
+          <a href="/samples/effusion.png" download="sample-effusion.png" aria-label="Download Effusion sample">Download</a>
+        </li>
+      </ul>
+      <small>Names are the dataset labels, and the model may disagree with them. These images come from the project's dataset and may have been used in training. Source: <a href="https://nihcc.app.box.com/v/ChestXray-NIHCC">NIH Clinical Center</a>, ChestX-ray8 (Wang et al., CVPR 2017).</small>
+    </section>
+
     <p id="status" role="status" aria-live="polite"></p>
 
     <section id="results" hidden>

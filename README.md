@@ -29,6 +29,8 @@ The web version has a static frontend in `public/` and a FastAPI backend in `api
 
 `model.joblib` stores the network as ONNX with its Grad-CAM weights, so the server does not need TensorFlow or OpenCV. Joblib files can run code when loaded, so only load one you built yourself.
 
+Two sample X-rays in `public/samples/` can be analyzed in one click or downloaded from the page. `cardiomegaly.png` is NIH image `00000661_000.png` and `effusion.png` is `00013337_000.png`, from the [NIH Clinical Center ChestX-ray8 dataset](https://nihcc.app.box.com/v/ChestXray-NIHCC) (Wang et al., CVPR 2017). The model misses the Effusion label as its top finding, which is a useful reminder that its scores can be wrong. Both may have been used in training, so they are for trying the app, not for measuring accuracy.
+
 To deploy from a terminal:
 
 ```
