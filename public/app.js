@@ -5,6 +5,13 @@ const MAX_SIDE = 1024;
 const $ = (id) => document.getElementById(id);
 const drop = $("drop");
 const input = $("file");
+const samples = document.querySelectorAll(".sample");
+
+function setBusy(busy) {
+  drop.classList.toggle("busy", busy);
+  input.disabled = busy;
+  samples.forEach((button) => { button.disabled = busy; });
+}
 
 function setStatus(text, isError = false) {
   $("status").textContent = text;
@@ -63,8 +70,7 @@ function show(result) {
 
 async function analyze(file) {
   if (!file || drop.classList.contains("busy")) return;
-  drop.classList.add("busy");
-  input.disabled = true;
+  setBusy(true);
   $("results").hidden = true;
   setStatus(`Analyzing ${file.name}… The first run can take several seconds.`);
   try {
@@ -83,8 +89,7 @@ async function analyze(file) {
     const offline = error instanceof TypeError;
     setStatus(offline ? "Could not reach the server. Check your connection and try again." : error.message, true);
   } finally {
-    drop.classList.remove("busy");
-    input.disabled = false;
+    setBusy(false);
     input.value = ""; // Allow choosing the same file again.
   }
 }
@@ -97,3 +102,19 @@ drop.addEventListener("drop", (event) => {
   drop.classList.remove("over");
   analyze(event.dataTransfer.files[0]);
 });
+
+samples.forEach((button) => button.addEventListener("click", async () => {
+  const source = button.dataset.src;
+  setBusy(true);
+  setStatus("Loading sample…");
+  let file;
+  try {
+    const response = await fetch(source);
+    if (!response.ok) throw new Error();
+    file = new File([await response.blob()], source.split("/").pop());
+  } catch {
+    setStatus("Could not load the sample image.", true);
+  }
+  setBusy(false);
+  if (file) analyze(file);
+}));
